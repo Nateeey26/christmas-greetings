@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas My Wifey ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka+One&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  background:#000;
+  color:white;
+  overflow:hidden;
+  font-family:'Fredoka One', cursive;
+  margin:0;
+}
+
+/* Background slideshow */
+.bg-slideshow{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  background-size:cover;
+  background-position:center;
+  animation: zoom 25s ease-in-out infinite;
+  transition: background-image 2s ease-in-out;
+  filter: blur(2px) brightness(0.6);
+}
+@keyframes zoom{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* Snow flakes */
+.snowflake{
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 1em;
+  user-select: none;
+  pointer-events: none;
+  z-index: 5;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Container and card */
+.container{
+  position:relative;
+  z-index:2;
+}
+.card{
+  position:relative;
+  z-index:2;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.12);
+  border-radius:30px;
+  box-shadow:0 0 40px rgba(255,0,0,0.5);
+  text-align:center;
+  animation: floatCard 3s ease-in-out infinite alternate;
+  max-height: 80vh; /* limit height for scrollable content */
+  overflow: hidden;
+}
+@keyframes floatCard{
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+h1{
+  font-family: 'Pacifico', cursive;
+  font-size:3rem;
+  color:white;
+  text-shadow: 0 0 10px #ff66cc, 0 0 20px #ff66cc;
+}
+h4{
+  font-family: 'Fredoka One', cursive;
+  color:white;
+  text-shadow: 0 0 8px #ff99cc;
+}
+p, .small{
+  font-family: 'Fredoka One', cursive;
+  color:white;
+  text-shadow: 0 0 6px rgba(0,0,0,0.6);
+}
+
+/* Scrollable letter section */
+.letter{
+  max-height: 250px; /* scrollable area */
+  overflow-y: auto;
+  text-align:left;
+  padding:10px;
+  margin-top:15px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  font-size: 0.95rem;
+  line-height: 1.4rem;
+  color: white; /* text color white */
+  text-shadow: 0 0 8px rgba(0,0,0,0.7); /* subtle shadow for readability */
+}
+
+.play-btn{
+  background: linear-gradient(45deg,#ff66cc,#ff3366);
+  border:none;
+  padding:14px 35px;
+  border-radius:40px;
+  color:white;
+  font-size:20px;
+  box-shadow:0 0 25px #ff66cc;
+  cursor:pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.play-btn:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 35px #ff66cc;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-slideshow" id="bg"></div>
+
+<!-- Snow container -->
+<div id="snow-container"></div>
+
+<div class="container min-vh-100 d-flex justify-content-center align-items-center">
+<div class="card p-4 col-md-6">
+
+<h1>🎄 Merry Christmas My Wifey ❤️</h1>
+<p class="mt-2">You are my favorite blessing this Christmas.</p>
+<h4 class="mt-3">To: My Beautiful Wifey 💖</h4>
+
+<audio id="voice" src="Merry Christmas.mp3"></audio>
+<button class="play-btn mt-4" onclick="document.getElementById('voice').play()">▶ Play My Message</button>
+
+<!-- Scrollable letter -->
+<div class="letter mt-3">
+‎Merry Christmas wifey and also happy monthsary. Another year another christmas ulet, sorry kase medyo eto alanganin budget ko.. Gastos dito gastos don but still buti nairaos ko and di ako mabigo sa plano ko, Im blessed kase eto tayo nanjan ka parin kahit muka akong asong naka damit and ayun sorry kase hindi letter at thankyou sa taon na ito na panlilibre mo. Oo pansin ko yon na puro ikaw nanlilibre this year and salamat sa walang humpay na pagmamahal at pag sama sa journey ko (Wow journey). And sorry ayun ulet kase pasaway pero I will make things sure na nasa tuwid ang utak ko, salamat kase pinapayagan moko tumambay at bilang kapalit e aayusin ko bawat labas ko para makaulit XD... Thankyou verymuch, mahal na mahal na mahaaaaal kita, I love you, Happy monthsary and MERRY CHRISTMAS ulet sa atin.
+</div>
+
+<p class="mt-4 small">Forever yours,<br>Jonathan "Hubby" 💌</p>
+
+</div>
+</div>
+
+<script>
+// Background slideshow
+const pics = ["pic1.jpeg","pic2.jpeg","pic3.jpeg","pic4.jpeg","pic5.jpeg","pic6.jpeg"];
+let i = 0;
+const bg = document.getElementById("bg");
+
+function changeBG(){
+  bg.style.backgroundImage = `url('${pics[i]}')`;
+  i = (i + 1) % pics.length;
+}
+changeBG();
+setInterval(changeBG, 6000);
+
+// Snow flakes
+const snowContainer = document.getElementById("snow-container");
+const snowCount = 50; // number of flakes
+for(let i=0; i<snowCount; i++){
+  let snow = document.createElement("div");
+  snow.classList.add("snowflake");
+  snow.style.left = Math.random()*100 + "vw";
+  snow.style.fontSize = (Math.random()*10+10)+"px";
+  snow.style.opacity = Math.random();
+  snow.style.animationDuration = (Math.random()*5+5)+"s";
+  snow.innerText = "❄";
+  snowContainer.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
